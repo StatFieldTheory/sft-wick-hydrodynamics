@@ -1,0 +1,19 @@
+# Read by run.py. For the standalone sft-wick CLI use triad.yaml.
+angles: 512
+# 'calibrate' uses every fourth digitized black-line point in each panel.
+# 'supplied' uses shared coefficients for both dipole panels and never fits.
+transport: calibrate
+dipole:
+  m: 1
+  spin: 2  # inferred for Fig. 2 from Fig. 1
+  mean_fraction: 0.05
+  skew_cubic: -0.1
+  D: null
+  d_log_D: null  # density derivative of log D
+quadrupole:
+  m: 2
+  spin: 4
+  mean_fraction: 0.05
+  skew_cubic: -0.1  # inferred for Fig. 3 from Section VI
+  D: null
+  d_log_D: null

@@ -1,0 +1,172 @@
+# Single Fourier triad of Eqs. (5)-(10), arXiv:2612.39659v1
+# sft-wick run triad.yaml   (tested with PyPI 0.8.1)
+# m=1, k=(-1.25, 0.5, 0.75), t=(0, 0.25, 1), D=1
+# Q=2, V=1.5, K=-0.5, chi'/chi=-0.125, D'/D=-0.25
+# Illustrative parameters. No Fourier integration in this file.
+# Expected connected order-1 value: -0.1097277188908
+system:
+  field:
+    name: phi
+    n_components: 3
+  linear:
+    type: diagonal
+    gamma:
+    - 2.44140625
+    - 0.0625
+    - 0.31640625
+  noise:
+    kappa2:
+      type: separable_translation
+      temporal:
+        type: exponential
+        lam: 0.0
+        sigma_t: 1.0
+      spatial:
+        type: exponential
+        sigma_x: 1.0
+    sigma2:
+      type: constant
+      amplitude:
+      - - 9.765625
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.25
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.265625
+  initial_state:
+    covariance:
+    - - 1.5
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.5
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.5
+    cumulants:
+    - - - - 0.0
+          - 0.0
+          - 0.0
+        - - 0.0
+          - 0.0
+          - -0.5
+        - - 0.0
+          - -0.5
+          - 0.0
+      - - - 0.0
+          - 0.0
+          - -0.5
+        - - 0.0
+          - 0.0
+          - 0.0
+        - - -0.5
+          - 0.0
+          - 0.0
+      - - - 0.0
+          - -0.5
+          - 0.0
+        - - -0.5
+          - 0.0
+          - 0.0
+        - - 0.0
+          - 0.0
+          - 0.0
+  vertices:
+  - name: F
+    coupling:
+    - - - 0.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.08544921875
+      - - 0.0
+        - 0.08544921875
+        - 0.0
+    - - - 0.0
+        - 0.0
+        - 0.095703125
+      - - 0.0
+        - 0.0
+        - 0.0
+      - - 0.095703125
+        - 0.0
+        - 0.0
+    - - - 0.0
+        - 0.17138671875
+        - 0.0
+      - - 0.17138671875
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.0
+  km_vertices:
+  - name: G
+    n_psi: 2
+    coupling:
+    - - - 0.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -0.5859375
+      - - 0.0
+        - -1.318359375
+        - 0.0
+    - - - 0.0
+        - 0.0
+        - -0.5859375
+      - - 0.0
+        - 0.0
+        - 0.0
+      - - -0.2109375
+        - 0.0
+        - 0.0
+    - - - 0.0
+        - -1.318359375
+        - 0.0
+      - - -0.2109375
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.0
+expand:
+  observable:
+  - phi_a(x)
+  - phi_b(y)
+  - phi_c(z)
+  orders:
+  - 1
+  target: connected
+propagators:
+  t_max: 1.0
+sweep:
+  positions_grid:
+    x:
+    - 0
+    y:
+    - 0
+    z:
+    - 0
+  external_times_grid:
+    x:
+    - 0.0
+    y:
+    - 0.25
+  component_tuples:
+  - - 0
+    - 1
+    - 2
+  t_final_grid:
+  - 1.0
+  method: gauss_legendre
+  n_gauss: 40
+output:
+- type: table
+  format: markdown
